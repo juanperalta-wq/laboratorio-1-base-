@@ -1,0 +1,164 @@
+NUMERO 1
+
+int SumScores(int[] scores)
+{
+	int sum = 0; /* de aca sale +1 */ 
+	for (int i = 0; i < scores.Length; i++) /* de aca sale +1 n+1 + n */
+	{
+		sum += scores[i]; /* de aca sale 2 + n */
+	}
+	return sum; /* de aca sale +1 */
+}
+
+1 + 1 + (n+1) + n + 2 + n + 1
+
+T(N) = 3N + 6
+O(N) = 	N
+
+
+NUMERO 2
+
+void ComparePlayers(List<GameObject> players)
+{
+	for(int i = 0; i < players.Count; i++) /* de aca sale 1 + (n+1) + n  */
+	{
+		for(int j = i + 1; j < players.Count; ) /* de aca sale 1 + 1 + (n+1) */
+		{
+			Debug.Log(players[i].name + "vs" + __________); /* de aca sale 1 + n + 1 + 1*/
+		}
+	}
+}
+
+primero el for interno
+1 + 1 + (n+1) + n + 1 + n + 1 + 1 = (6+3n)n = 3n^2 + 6n
+
+ahora el for externo
+1 + (n+1) + n + 3n^2 + 6n  = 3n^2 + 8n + 2
+
+RESULTADO:
+T(N) = 3N^2 + 8n + 2
+O(N) = N^2
+
+NUMERO 3
+
+int CalculateInteractionScore(int[] players)
+{
+	int score = 0; /* de aca sale 1 */
+
+	for(int j = i + j < players.Length; j++) /* de aca sale 1 + 1 + (n+1) + n */
+	{
+		for(int j = i + j < players.Length; j++) /* de aca sale 1 + 1 + (n+1) + n */
+		{
+			int interaction = players[i] + players[j]; /* de aca sale 1 + n + 1 + n */
+			scores += interaction; /* de aca sale 2 */
+		}
+	}
+	return score; /* de aca sale 1 */
+}
+
+
+
+primero el for interno
+
+1 + 1 + (n+1) + n + 1 + n + 1 + n + 2
+(4n + 6) * n
+4n^2 + 6n 
+
+ahora el for externo
+1 + 1 + (n+1) + n + 4n^2 + 6n + 1
+4n^2 + 8n + 4
+
+RESULTADO:
+T(N) = 4N^2 + 8n + 4
+O(N) = N^2
+
+NUMERO 4
+
+int CalculateFinalDamage(int attack, int defense, float multiplier)
+{
+	int baseDamage = attack - defense: /* de aca sale 1 + 1 */
+	int finalDamage = (int)(baseDamage * multiplier); /* de aca sale 1 + 1 */
+	
+	if(finalDamage < 0) /* de aca sale 1  */
+	{
+		finalDamage = 0; /* de aca sale 1 */
+	}
+	return finalDamage; /* de aca sale 1 */
+}
+1 + 1 + 1 + 1 + 1 + 1 + 1
+RESULTADO:
+T(N) = 7
+O(N) = 1
+
+NUMERO 5
+
+bool CanCastSpell(int mana, int cost)
+{
+	int remainingMana = mana - cost; /* de aca sale  1 + 1 */
+	if(remainingMana >= 0) /* de aca sale 2 */
+	{
+		Debug.Log("Spell casted")/* de aca sale 1 */
+		return true; /* de aca sale 1*/
+	}
+	return false; /* de aca sale 1*/
+}
+
+1 + 1 + 1 + 1 + 1 + 1 + 1
+RESULTADO:
+T(N) = 7
+O(N) = 1
+
+NUMERO 6
+
+bool HasLowHealthPlayer(int[] healthValues)
+{
+	for (int i = 0; i < healthValues.Length; i++) /* de aca sale 1 + n+1 + n */
+	{
+		int health = healthValues[i];/* de aca sale 1 + n */
+		
+		if (health < 30) /* de aca sale 1 */
+		{
+			Debug.Log("Low health detected"); /* de aca sale 1 */
+			return true; /* de aca sale 1 */
+		}
+	}
+	
+	return false; /* de aca sale 1 */
+}
+
+1 + n+1 + n + 1 + n + 1 + 1
+
+RESULTADO:
+T(N) = 3N + 7
+O(N) = N
+
+NUMERO 7 
+
+int CountStrongerPairs(int[] powerLevels)
+{
+	int count = 0; /* de aca sale 1 */
+
+	for (int i = 0; i < poweLevels.Length; i++) /* de aca sale 1 + (n+1) + n */
+	{
+		for (int i = 0; i < poweLevels.Length; i++) /* de aca sale 1 + (n+1) + n */
+		{
+			if(poweLevels[i] > poweLevels[i]) /* de aca sale n + 1 + n */
+			{
+				count++  /* de aca sale 1 + n */
+			}
+		}
+	}
+	return count; /* de aca sale 1 */
+}
+
+primero el for interno
+1 + (n+1) + n + n + 1 + n + n+1
+(5n + 4)n
+
+luego el for externo
+1 + 1 + (n+1) + n + 5n^2 + 4n
+5n^2 + 6n + 2 
+
+RESULTADO:
+T(N) = 5n^2 + 6n + 2 
+O(N) = N^2
